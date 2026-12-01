@@ -7242,6 +7242,71 @@ class RunTraceSummaryDto(BaseModel):
     ]
 
 
+class SamlResponseDiagnostics(BaseModel):
+    model_config = ConfigDict(extra="ignore", populate_by_name=True)
+    response_issuer: Annotated[
+        str | None,
+        Field(alias="responseIssuer", description="Issuer the IdP's response named"),
+    ] = None
+    assertion_issuer: Annotated[
+        str | None,
+        Field(alias="assertionIssuer", description="Issuer the IdP's assertion named"),
+    ] = None
+    expected_issuer: Annotated[
+        str | None,
+        Field(
+            alias="expectedIssuer",
+            description="IdP entity ID configured on the connection",
+        ),
+    ] = None
+    destination: Annotated[
+        str | None, Field(description="Address the IdP sent the response to")
+    ] = None
+    expected_destination: Annotated[
+        str | None,
+        Field(
+            alias="expectedDestination",
+            description="Sign-in URL (ACS) configured on the connection",
+        ),
+    ] = None
+    audiences: Annotated[
+        list[str] | None,
+        Field(description="Audiences the assertion was restricted to, up to 5"),
+    ] = None
+    expected_audience: Annotated[
+        str | None,
+        Field(
+            alias="expectedAudience",
+            description="Entity ID the connection gives the IdP (SP entity ID)",
+        ),
+    ] = None
+    in_response_to: Annotated[
+        str | None,
+        Field(alias="inResponseTo", description="Request ID the IdP said it answered"),
+    ] = None
+    expected_in_response_to: Annotated[
+        str | None,
+        Field(
+            alias="expectedInResponseTo",
+            description="ID of the sign-in request DevHelm sent",
+        ),
+    ] = None
+    signing_certificate_sha256: Annotated[
+        str | None,
+        Field(
+            alias="signingCertificateSha256",
+            description="SHA-256 fingerprint of the certificate the IdP signed with, lowercase hex",
+        ),
+    ] = None
+    stored_certificate_sha256: Annotated[
+        list[str] | None,
+        Field(
+            alias="storedCertificateSha256",
+            description="SHA-256 fingerprints of the IdP certificates the connection trusts",
+        ),
+    ] = None
+
+
 class ScheduledMaintenanceDto(BaseModel):
     model_config = ConfigDict(extra="ignore", populate_by_name=True)
     id: Annotated[UUID, Field(description="Unique maintenance record identifier")]
@@ -8306,7 +8371,7 @@ class SsoConnectionTestDto(BaseModel):
         str | None,
         Field(
             alias="assertedIssuer",
-            description="Entity ID the IdP signed the assertion as",
+            description="Entity ID the IdP's response was issued as",
         ),
     ] = None
     asserted_email: Annotated[
@@ -8325,6 +8390,9 @@ class SsoConnectionTestDto(BaseModel):
         Field(
             alias="completedAt", description="When the IdP answered; null while pending"
         ),
+    ] = None
+    saml_response: Annotated[
+        SamlResponseDiagnostics | None, Field(alias="samlResponse")
     ] = None
 
 
@@ -8454,6 +8522,9 @@ class StatusPageAccessEventDto(BaseModel):
             alias="clientIp",
             description="Address the viewer connected from; null when an admin acted",
         ),
+    ] = None
+    saml_response: Annotated[
+        SamlResponseDiagnostics | None, Field(alias="samlResponse")
     ] = None
 
 
