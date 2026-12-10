@@ -3095,7 +3095,15 @@ class ErrorResponse(BaseModel):
         Field(
             alias="upgradeUrl",
             description="Page where an admin can change the plan",
-            examples=["https://app.devhelm.io/dashboard/settings/billing"],
+            examples=["https://app.devhelm.io/upgrade?plan=starter&gate=monitor_limit"],
+        ),
+    ] = None
+    required_plan: Annotated[
+        str | None,
+        Field(
+            alias="requiredPlan",
+            description="Tier key of the cheapest plan that lifts this limit",
+            examples=["starter"],
         ),
     ] = None
     can_raise: Annotated[
@@ -4628,7 +4636,7 @@ class MonitorAuthConfig(
     root: Annotated[
         BearerAuthConfig | BasicAuthConfig | HeaderAuthConfig | ApiKeyAuthConfig,
         Field(
-            description="New authentication configuration (full replacement)",
+            description="Authentication config; populated on single-monitor responses",
             discriminator="type",
         ),
     ]
@@ -12949,6 +12957,12 @@ class CreateAlertChannelRequest(BaseModel):
         Field(
             alias="managedBy",
             description="Source creating this channel: DASHBOARD, GIT, TERRAFORM, MCP or API (CLI = GIT until 2027-01-31). Defaults to API when omitted.",
+        ),
+    ] = None
+    enabled: Annotated[
+        bool | None,
+        Field(
+            description="Whether this channel is enabled and receives alerts (default: true)"
         ),
     ] = None
 
