@@ -2852,6 +2852,13 @@ class EntitlementDto(BaseModel):
     overridden: Annotated[
         bool, Field(description="Whether this entitlement has an org-level override")
     ]
+    after_trial_value: Annotated[
+        int | None,
+        Field(
+            alias="afterTrialValue",
+            description="Value once the trial ends; null when no trial is live",
+        ),
+    ] = None
 
 
 class EntitlementResponse(BaseModel):
