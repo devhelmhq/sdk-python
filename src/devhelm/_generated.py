@@ -8824,6 +8824,13 @@ class StatusPageComponentDto(BaseModel):
             description="Effective display status (incident > active override > binding)",
         ),
     ]
+    not_monitored: Annotated[
+        bool | None,
+        Field(
+            alias="notMonitored",
+            description="True when the component's monitor is paused, so currentStatus says nothing; absent otherwise",
+        ),
+    ] = None
     override_status: Annotated[
         str | None,
         Field(
@@ -8891,6 +8898,13 @@ class StatusPageComponentGroupDto(BaseModel):
             description="Worst current status of the group's components (all of them, including those left out of the page's overall status); OPERATIONAL when the group is empty (default: OPERATIONAL)"
         ),
     ] = "OPERATIONAL"
+    not_monitored: Annotated[
+        bool | None,
+        Field(
+            alias="notMonitored",
+            description="True when every component in the group is not monitored, so status says nothing; absent otherwise",
+        ),
+    ] = None
     component_count: Annotated[
         int | None,
         Field(
@@ -15801,6 +15815,13 @@ class StatusPageDto(BaseModel):
     component_count: Annotated[int | None, Field(alias="componentCount")] = None
     subscriber_count: Annotated[int | None, Field(alias="subscriberCount")] = None
     overall_status: Annotated[str | None, Field(alias="overallStatus")] = None
+    not_monitored: Annotated[
+        bool | None,
+        Field(
+            alias="notMonitored",
+            description="True when every component counted in the overall status is not monitored; absent otherwise",
+        ),
+    ] = None
     open_incident: Annotated[
         StatusPageOpenIncidentSummaryDto | None, Field(alias="openIncident")
     ] = None
