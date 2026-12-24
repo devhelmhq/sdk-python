@@ -9580,7 +9580,7 @@ class StatusPageVisibilityChangePreviewDto(BaseModel):
         int,
         Field(
             alias="convertedSubscribers",
-            description="Email subscribers that become invited end users",
+            description="Email subscribers that become end users",
         ),
     ]
     invited_end_users: Annotated[
@@ -9597,6 +9597,13 @@ class StatusPageVisibilityChangePreviewDto(BaseModel):
             description="Unconfirmed sign-ups that are dropped",
         ),
     ]
+    converted_without_sso: Annotated[
+        int | None,
+        Field(
+            alias="convertedWithoutSso",
+            description="Converted subscribers whose email domain no SSO connection signs in",
+        ),
+    ] = None
 
 
 class StreamingResponseBody(BaseModel):
@@ -15874,6 +15881,13 @@ class StatusPageEndUserDto(BaseModel):
     sso_connection: Annotated[SsoConnectionDto | None, Field(alias="ssoConnection")] = (
         None
     )
+    invite_sent: Annotated[
+        bool | None,
+        Field(
+            alias="inviteSent",
+            description="Whether an invite was ever sent to the person",
+        ),
+    ] = None
 
 
 class StatusPageEndUserInviteDto(BaseModel):
