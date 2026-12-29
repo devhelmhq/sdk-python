@@ -15854,6 +15854,13 @@ class StatusPageDto(BaseModel):
         ),
     ] = None
     email_sender: Annotated[StatusPageEmailSenderDto, Field(alias="emailSender")]
+    search_indexing_allowed: Annotated[
+        bool | None,
+        Field(
+            alias="searchIndexingAllowed",
+            description="Whether the page may appear in search; false keeps it hidden whatever noIndex is",
+        ),
+    ] = None
     created_at: Annotated[AwareDatetime, Field(alias="createdAt")]
     updated_at: Annotated[AwareDatetime, Field(alias="updatedAt")]
 
